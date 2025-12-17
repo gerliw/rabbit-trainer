@@ -1,29 +1,20 @@
 # Landing Page - Logic Specification (V1)
 
 ## 1. Overview
-*   **Propósito:** Gestionar el enrutamiento y posibles interacciones de marketing (newsletter, waitlist) en la landing pública.
-*   **UI Relacionada:** [Enlace a `screen_landing.md`](screen_landing.md)
+*   **Propósito:** Gestionar la navegación hacia la autenticación y presentar información estática.
+*   **UI Relacionada:** [screen_landing.md](./screen_landing.md)
 
-## 2. Data Models & State
-*   **Estado Local:** Ninguno complejo.
-*   **Estado Global:** Sesión de usuario (verificar si ya está logueado para redirigir al Dashboard directamente).
+## 2. Data Models
+*   No interactúa con DB directamente en esta fase.
+*   Usa constantes de configuración para Precios y Features.
 
-## 3. Core Business Logic Flow
+## 3. Algoritmos y Flujos
 
-### A. Redirección de Usuario Autenticado
-1.  **Trigger:** Carga de la página `/`.
-2.  **Proceso:** Verificar cookie/token de Supabase Auth.
-3.  **Resultado:**
-    *   Si hay sesión activa -> Redirigir a `/app/dashboard`.
-    *   Si no -> Mostrar Landing Page.
+### 3.1. Navigation Logic
+*   **Al hacer click en "Empezar":**
+    *   Verificar si hay sesión activa (Check Auth).
+    *   Si SI -> Redirect `/dashboard`.
+    *   Si NO -> Redirect `/onboarding` (o `/login`).
 
-### B. Navegación a Auth
-1.  **Trigger:** Click en "Comenzar Gratis".
-2.  **Acción:** `router.push('/auth/register')`.
-
-## 4. API Interactions
-*   **Supabase Auth:** `supabase.auth.getSession()` para la comprobación inicial.
-
-## 7. Development Checklist
-*   [ ] Implementar redirección automática si el usuario ya tiene sesión.
-*   [ ] Configurar rutas públicas vs privadas en el Router.
+### 3.2. Analytics (Futuro)
+*   Tracking de clicks en CTA.

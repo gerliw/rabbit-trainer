@@ -1,27 +1,47 @@
-# Índice de Funcionalidades (Features Index)
+# Índice Maestro de Funcionalidades (Features Index)
 
-Este documento centraliza el acceso a todas las especificaciones del sistema.
+Este documento sirve como tabla de contenidos para toda la documentación técnica detallada del proyecto.
 
-## 0. Documentación Base
-*   [Contexto del Proyecto](context.md)
-*   [Plan de Producto](plan.md)
-*   [Guía de Estilos](styleguide.md)
-*   [Roadmap General](roadmap.md)
+## 1. Landing & Marketing
+*   **UI Spec:** [features/landing/screen_landing.md](./features/landing/screen_landing.md)
+*   **Logic Spec:** [features/landing/logic_landing.md](./features/landing/logic_landing.md)
+*   **Status:** Implementado (V0).
 
-## 1. Módulos de Usuario (Features)
+## 2. Onboarding & Auth
+*   **UI Spec:** [features/onboarding/screen_onboarding.md](./features/onboarding/screen_onboarding.md)
+*   **Logic Spec:** [features/onboarding/logic_onboarding.md](./features/onboarding/logic_onboarding.md)
+*   **Status:** Implementado (V0).
+*   **Key Features:** Wizard de Pasos, Escaneo de Equipo.
 
-| Módulo | UI Spec (V0) | Logic Spec (V1) | Descripción |
-| :--- | :--- | :--- | :--- |
-| **Landing** | [Screen](features/landing/screen_landing.md) | [Logic](features/landing/logic_landing.md) | Página pública y conversión. |
-| **Auth** | [Screen](features/auth/screen_login.md) | [Logic](features/auth/logic_auth_security.md) | Login, Registro, Seguridad RLS. |
-| **Dashboard** | [Screen](features/dashboard/screen_home.md) | [Logic](features/dashboard/logic_daily_insights.md) | Resumen diario, Insights. |
-| **Workout** | [Screen](features/workout/screen_active_session.md) | [Logic](features/workout/logic_workout_engine.md) | Flujo de entrenamiento en vivo. |
+## 3. Core Agent (Chat)
+*   **UI Spec:** [features/chat/screen_chat.md](./features/chat/screen_chat.md)
+*   **Logic Spec:** [features/chat/logic_chat.md](./features/chat/logic_chat.md)
+*   **Status:** UI V0 Implementada, Docs V1 Completos.
+*   **Key Features:** RAG Pipeline, Tool Calling, Multimodal Input.
 
-## 2. Módulo Core: Rabbit Chat
+## 4. Routine Management (Planificación)
+*   **UI Spec:** [features/routines/screen_routine_details.md](./features/routines/screen_routine_details.md)
+*   **Logic Spec:** [features/routines/logic_routines.md](./features/routines/logic_routines.md)
+*   **Status:** Docs Completos.
+*   **Key Features:** JSON Structure, Versioning, Agent Tools (`create_routine`).
 
-| Componente | Spec File | Descripción |
-| :--- | :--- | :--- |
-| **Interfaz** | [screen_chat.md](features/chat/screen_chat.md) | UI de chat, voz y media. |
-| **Orquestador** | [logic_chat_orchestrator.md](features/chat/logic_chat_orchestrator.md) | Cerebro de Edge Functions y Gemini. |
-| **Memoria** | [logic_memory_system.md](features/chat/logic_memory_system.md) | **RAG, Vectores y Persistencia.** |
-| **Multimodal** | [logic_multimodal.md](features/chat/logic_multimodal.md) | Audio (STT/TTS) y Visión. |
+## 5. Live Workout (Ejecución)
+*   **UI Spec:** [features/workout/screen_workout.md](./features/workout/screen_workout.md)
+*   **Logic Spec:** [features/workout/logic_workout.md](./features/workout/logic_workout.md)
+*   **Status:** Docs Completos.
+*   **Key Features:** Session State Machine, Set Logging, Rest Timer.
+
+## 6. Dashboard (Hub)
+*   **UI Spec:** [features/dashboard/screen_dashboard.md](./features/dashboard/screen_dashboard.md)
+*   **Logic Spec:** [features/dashboard/logic_dashboard.md](./features/dashboard/logic_dashboard.md)
+*   **Status:** Docs Completos.
+*   **Key Features:** Daily Insight, Progress Aggregation.
+
+## 7. Settings (Context Control)
+*   **UI Spec:** [features/settings/screen_settings.md](./features/settings/screen_settings.md)
+*   **Logic Spec:** [features/settings/logic_settings.md](./features/settings/logic_settings.md)
+*   **Status:** Docs Completos.
+*   **Key Features:** Equipment Manager, Memory Inspector.
+
+---
+*Última Actualización: v0.0.1*
