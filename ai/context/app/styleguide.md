@@ -1,52 +1,61 @@
-# Guía de Estilos (Styleguide) - Rabbit Trainer AI
+# Styleguide & Design System
 
-Esta guía define los tokens visuales base para la interfaz. Se implementará utilizando **Tailwind CSS**.
+## 1. Tokens de Diseño
 
-## 1. Filosofía de Diseño
-*   **Concepto:** "Energía Controlada".
-*   **Estética:** Moderna, limpia, "Dark Mode" por defecto para reducir fatiga visual y ahorrar batería en gimnasios.
-*   **Personalidad:** Profesional, Tecnológica, pero Accesible.
+### Colores (Tailwind Palette)
+Usamos una paleta oscura "Dark Mode" por defecto para transmitir elegancia y foco.
 
-## 2. Paleta de Colores (Theme Tokens)
+*   **Backgrounds:**
+    *   `bg-slate-950` (Main App Background)
+    *   `bg-slate-900` (Cards / Surfaces)
+    *   `bg-slate-800` (Secondary Surfaces / Hovers)
 
-### Primary (Brand)
-*   `primary-500`: `#F97316` (Orange-500) - Energía, acción, vitalidad.
-*   `primary-600`: `#EA580C` (Orange-600) - Hover states.
+*   **Primary (Brand):**
+    *   `text-orange-500` / `bg-orange-500` (Rabbit Orange - Energía)
+    *   `text-orange-400` (Hover/Highlights)
 
-### Secondary (Accent)
-*   `secondary-500`: `#10B981` (Emerald-500) - Éxito, salud, nutrición.
-*   `secondary-400`: `#34D399` (Emerald-400).
+*   **Text:**
+    *   `text-slate-50` (Headings)
+    *   `text-slate-300` (Body)
+    *   `text-slate-500` (Muted / Labels)
 
-### Backgrounds (Dark Theme)
-*   `bg-main`: `#0F172A` (Slate-900) - Fondo principal.
-*   `bg-card`: `#1E293B` (Slate-800) - Tarjetas y paneles.
-*   `bg-input`: `#334155` (Slate-700) - Campos de texto.
+*   **Status:**
+    *   `text-green-500` (Success/Good Form)
+    *   `text-red-500` (Error/Injury Warning)
+    *   `text-blue-500` (Info/AI Thinking)
 
-### Typography Colors
-*   `text-primary`: `#F8FAFC` (Slate-50) - Títulos y texto principal.
-*   `text-secondary`: `#94A3B8` (Slate-400) - Subtítulos y metadatos.
-*   `text-muted`: `#64748B` (Slate-500) - Placeholders.
+### Tipografía
+*   **Font Family:** `Inter` (Sans-serif standard) o `Geist Sans`.
+*   **Sizes:**
+    *   `text-xs`: Labels, timestamps.
+    *   `text-sm`: Body secondary.
+    *   `text-base`: Body primary.
+    *   `text-lg`: Card titles.
+    *   `text-xl`: Section headers.
+    *   `text-2xl`: Page headers.
 
-### Feedback
-*   `error`: `#EF4444` (Red-500) - Errores críticos, dolor agudo.
-*   `warning`: `#F59E0B` (Amber-500) - Precaución técnica.
-*   `success`: `#22C55E` (Green-500) - PRs, completado.
+## 2. Componentes Base (Átomos)
 
-## 3. Tipografía
-*   **Font Family:** `Inter`, `Roboto`, o System Sans-Serif.
-*   **H1 (Headers):** Bold, Tight tracking.
-*   **Body:** Regular, Readable line-height.
-*   **Monospace:** Para datos numéricos de entrenamiento (Reps/Peso).
+### Botones (`AppButton`)
+*   **Variants:** `primary`, `secondary`, `ghost`, `danger`.
+*   **Sizes:** `sm`, `md`, `lg`.
+*   **Behavior:** Scale on active (tap).
 
-## 4. Componentes Base (Tailwind Classes)
+### Inputs (`AppInput`)
+*   Dark theme inputs with `border-slate-700` and `focus:border-orange-500`.
 
-### Botones
-*   **Primary Button:** `bg-primary-500 hover:bg-primary-600 text-white font-bold py-3 px-6 rounded-lg transition-all`
-*   **Secondary Button:** `bg-transparent border border-slate-600 text-slate-300 hover:border-slate-400 py-3 px-6 rounded-lg`
-*   **Voice Action:** `rounded-full p-4 bg-primary-500 shadow-lg shadow-primary-500/50` (Botón flotante de micrófono).
+### Tarjetas (`Card`)
+*   `bg-slate-900`, `rounded-xl`, `border border-slate-800`.
+*   Padding standard: `p-4` or `p-6`.
 
-### Tarjetas (Cards)
-*   **Standard Card:** `bg-bg-card rounded-xl p-5 shadow-sm border border-slate-700/50`.
+## 3. Layouts Comunes
 
-### Inputs
-*   **Chat Input:** `bg-bg-input text-white rounded-full px-5 py-3 focus:ring-2 focus:ring-primary-500 outline-none`.
+### Mobile Shell
+*   Bottom Navigation Bar (fijo).
+*   Header con "Rabbit Avatar".
+*   Content Area scrollable.
+
+### Desktop/Web Shell
+*   Sidebar Navigation (izquierda).
+*   Main Content Area (centro).
+*   Right Sidebar (Contexto/Detalles - opcional).

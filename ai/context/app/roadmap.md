@@ -1,41 +1,36 @@
-# Roadmap General - Rabbit Trainer AI
+# Roadmap de Desarrollo
 
-## Leyenda de Estados
-* ⬜ **Pendiente:** Tarea identificada pero no iniciada.
-* 🏗️ **En Especificación:** Redactando documentos MD.
-* 🚧 **En Desarrollo:** Escribiendo código.
-* ✅ **Completado:** Funcional y verificado.
+Este documento rastrea el progreso del desarrollo de Rabbit Trainer AI a través de sus fases incrementales.
 
-## Fase 1: MVP (Minimum Viable Product)
+## Leyenda de Estado
+*   🔴 **Pendiente:** No iniciado.
+*   🟡 **En Progreso:** En desarrollo o especificación.
+*   🟢 **Completado:** Implementado y verificado.
 
-### 1. Landing & Public
-| Tarea | Spec Status | Dev Status |
-| :--- | :---: | :---: |
-| Landing Page UI | ⬜ | ⬜ |
-| Landing Navigation Logic | ⬜ | ⬜ |
+## Fase 1: Cimientos (v0.0)
+| Versión | Feature | Estado Spec | Estado UI (V0) | Estado Logic (V1) | Notas |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **v0.0** | **Project Setup** | 🟢 | 🟢 | 🟢 | Next.js, Tailwind, Docs Structure. |
+| **v0.0** | **Documentation** | 🟢 | N/A | N/A | Context, Rules, Spec V1. |
 
-### 2. Autenticación & Seguridad
-| Tarea | Spec Status | Dev Status |
-| :--- | :---: | :---: |
-| Login/Register UI | ⬜ | ⬜ |
-| Auth Supabase & RLS Setup | ⬜ | ⬜ |
+## Fase 2: El Rostro y la Entrada (v0.1 - v0.2)
+| Versión | Feature | Estado Spec | Estado UI (V0) | Estado Logic (V1) | Notas |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **v0.1** | **Landing Page** | 🔴 | 🔴 | 🔴 | Home, Pricing, Features. |
+| **v0.2** | **Onboarding Wizard** | 🔴 | 🔴 | 🔴 | Perfilado, Objetivos. |
+| **v0.2** | **Equipment Scan** | 🔴 | 🔴 | 🔴 | Subida de fotos y detección. |
 
-### 3. Dashboard
-| Tarea | Spec Status | Dev Status |
-| :--- | :---: | :---: |
-| Home Screen UI | ⬜ | ⬜ |
-| Daily Insight Generation Logic | ⬜ | ⬜ |
+## Fase 3: El Núcleo del Agente (v0.3 - v0.6)
+| Versión | Feature | Estado Spec | Estado UI (V0) | Estado Logic (V1) | Notas |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **v0.3** | **Chat Interface** | 🔴 | 🔴 | 🔴 | UI Mensajería, Estados. |
+| **v0.3** | **Agent Memory** | 🔴 | N/A | 🔴 | RAG Pipeline Mock. |
+| **v0.4** | **Routine Architect** | 🔴 | 🔴 | 🔴 | Tool: `create_routine`. |
+| **v0.5** | **Live Workout** | 🔴 | 🔴 | 🔴 | Tool: `log_set`. |
+| **v0.6** | **Nutrition & Lifestyle**| 🔴 | 🔴 | 🔴 | Tool: `log_meal`. |
 
-### 4. Core Chat & AI
-| Tarea | Spec Status | Dev Status |
-| :--- | :---: | :---: |
-| Chat Interface UI | ⬜ | ⬜ |
-| Chat Orchestrator (Edge Functions) | ⬜ | ⬜ |
-| **Memory System (RAG/Vectors)** | ⬜ | ⬜ |
-| Multimodal (Audio/Vision) | ⬜ | ⬜ |
-
-### 5. Workout Experience
-| Tarea | Spec Status | Dev Status |
-| :--- | :---: | :---: |
-| Active Session UI | ⬜ | ⬜ |
-| Workout Engine (Sets, Reps) | ⬜ | ⬜ |
+## Fase 4: Ejecución y Gestión (v0.7 - v0.8)
+| Versión | Feature | Estado Spec | Estado UI (V0) | Estado Logic (V1) | Notas |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **v0.7** | **Settings & Security** | 🔴 | 🔴 | 🔴 | User Profile, Storage RLS. |
+| **v0.8** | **Dashboard** | 🔴 | 🔴 | 🔴 | Resumen, Progreso. |

@@ -1,64 +1,26 @@
-# Onboarding - UI Specification (V0 Maquette)
+# Onboarding Wizard - UI Specification (V0 Maquette)
 
 ## 1. Propósito
-*   **User Goal:** Configurar su perfil de atleta para que Rabbit pueda personalizar la experiencia desde el minuto 1.
-*   **Key UI Features:** Formulario tipo "Wizard" (paso a paso), barras de progreso, selectores grandes y fáciles de tocar.
+*   **User Goal:** Configurar el perfil inicial para que Rabbit pueda generar un plan personalizado.
+*   **Business Goal:** Capturar datos críticos (Peso, Altura, Objetivos, Equipamiento) para el "Cold Start" del Agente.
 
 ## 2. Visual Elements & Layout
-*(Referencia a `../../styleguide.md`)*
+*   **Layout:** Centered Wizard Card con barra de progreso superior.
+*   **Steps:**
+    1.  **Welcome:** Introducción breve.
+    2.  **Bio:** Inputs para Edad, Peso, Altura, Género.
+    3.  **Goals:** Selección de objetivo (Fuerza, Hipertrofia, Pérdida de grasa, Resistencia).
+    4.  **Injuries:** Checkbox/Textarea para lesiones existentes.
+    5.  **Equipment (The Scan):**
+        *   Área de "Drag & Drop" o "Tomar Foto".
+        *   Lista visual de items detectados (Mock: "Mancuernas", "Barra", "Banco").
+        *   Botón "Confirmar Inventario".
+    6.  **Summary:** Resumen y botón "Crear mi Plan".
 
-### Estructura General (Wizard)
-*   **Header:** Botón "Atrás", Barra de Progreso (ej. Paso 2 de 4).
-*   **Body:** Título grande de la pregunta, Contenido del formulario.
-*   **Footer:** Botón "Continuar" (deshabilitado si no hay input válido).
+## 3. Interacción
+*   **Next/Back:** Navegación entre pasos.
+*   **Validation:** Deshabilitar "Next" si faltan campos obligatorios.
+*   **Equipment Mock:** Al subir *cualquier* foto, mostrar un spinner de "Analizando..." por 2s y luego mostrar una lista predefinida de items.
 
-### Paso 1: El Objetivo (Single Choice)
-*   **Título:** "¿Cuál es tu meta principal hoy?"
-*   **Opciones (Tarjetas grandes con icono):**
-    *   [🔥] Perder Grasa.
-    *   [💪] Ganar Músculo.
-    *   [🏃] Mejorar Resistencia.
-    *   [🧘] Salud General / Mantenimiento.
-
-### Paso 2: Datos Biométricos (Inputs Numéricos)
-*   **Título:** "Vamos a calibrar la máquina."
-*   **Campos:**
-    *   **Género:** (Botones M/F/Otro).
-    *   **Edad:** (Input Number).
-    *   **Peso Actual (kg):** (Input Number).
-    *   **Altura (cm):** (Input Number).
-
-### Paso 3: Experiencia y Equipamiento (Multi Choice)
-*   **Título:** "¿Cuál es tu nivel y dónde entrenas?"
-*   **Nivel:** (Slider: Principiante -> Intermedio -> Avanzado).
-*   **Lugar:** (Casa / Gimnasio / Parque).
-*   **Equipo:** (Select Tags: Mancuernas, Barra, Peso Corporal, Máquinas...).
-
-### Paso 4: Limitaciones (Text Area Opcional)
-*   **Título:** "¿Alguna lesión o dolor que deba saber?"
-*   **Input:** Text Area grande ("Tengo una molestia en la rodilla derecha...").
-*   **Chips Rápidos:** [Nada, estoy al 100%] [Dolor de Espalda] [Rodilla].
-
-## 3. User Interactions
-*   **Validación:** El botón "Continuar" solo se activa si los campos requeridos están llenos.
-*   **Finalización:** Al terminar el Paso 4, el botón dice "Conocer a Rabbit" -> Navega a `/dashboard`.
-
-## 6.5 Interacción con Lógica (Contratos V0)
-*   **Métodos Esperados:**
-    *   `submitOnboardingData(data: OnboardingProfile)`
-*   **Datos de Salida:**
-    ```json
-    {
-      "goal": "fat_loss",
-      "gender": "M",
-      "age": 30,
-      "weight": 80,
-      "height": 180,
-      "level": "intermediate",
-      "equipment": ["dumbbell", "bodyweight"],
-      "injuries": "Dolor lumbar ocasional"
-    }
-    ```
-
-## 9. Key Specifications & Relations
-*   **Lógica Relacionada:** [Enlace a `logic_onboarding.md`](logic_onboarding.md)
+## 4. Contrato de Datos (Mocks)
+*   `MOCK_DETECTED_EQUIPMENT`: `['Dumbbells', 'Bench', 'Pull-up Bar']`.

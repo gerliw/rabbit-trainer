@@ -31,9 +31,8 @@ La documentación se organiza separando las "Reglas" del "Contenido de la App".
 
 *   **Raíz de App (`ai/context/app/`):**
     *   `context.md`: Estado actual, stack y visión global.
-    *   `plan.md`: Objetivos de negocio y visión del producto.
+    *   `spec_v1.md`: Especificación Funcional Detallada (La Biblia del Producto).
     *   `styleguide.md`: Sistema de diseño (Tokens, Colores, Tipografía).
-    *   `features_index.md`: Índice maestro de especificaciones.
     *   `roadmap.md`: Rastreo de progreso unificado.
 
 *   **Módulos de Funcionalidad (`ai/context/app/features/[modulo]/`):**
@@ -49,67 +48,6 @@ Para desarrollar una nueva funcionalidad o módulo, se debe seguir estrictamente
 3.  **Definición Lógica (Spec V1):** Crear `logic_[nombre].md` detallando la conexión real.
 4.  **Implementación Lógica (Code V1):** (Paso de desarrollo) Conectar la UI al backend real.
 
-## 4. Plantillas Maestras
+## 4. Templates
 
-### 4.1. Plantilla: context.md
-Ubicación: `ai/context/app/context.md`
-
-```markdown
-# Contexto General del Proyecto: Rabbit Trainer AI
-
-## Estado de Versión
-* **Versión Actual:** `v0.1.0` (En diseño)
-
-## 1. Introducción
-[Resumen ejecutivo]
-
-## 2. Stack Tecnológico
-* **Frontend:** React / React Native
-* **Backend:** Supabase (Postgres, Auth, Edge Functions)
-* **AI:** Gemini 1.5 Pro/Flash
-```
-
-### 4.2. Plantilla: screen_*.md (UI)
-Ubicación: `ai/context/app/features/[modulo]/screen_[nombre].md`
-
-```markdown
-# [Nombre Pantalla] - UI Specification (V0 Maquette)
-
-## 1. Propósito
-* **User Goal:** [Objetivo]
-
-## 2. Visual Elements & Layout
-*(Referencia a `../../styleguide.md`)*
-* **Layout:** [Descripción o ASCII]
-
-## 3. Interacción
-* **Acciones:** [Clicks, Gestos]
-
-## 4. Contrato de Datos (Mocks)
-* **Datos requeridos:** [JSON structure simulado]
-```
-
-### 4.3. Plantilla: logic_*.md (Backend)
-Ubicación: `ai/context/app/features/[modulo]/logic_[nombre].md`
-
-```markdown
-# [Nombre Feature] - Logic Specification (V1)
-
-## 1. Overview
-* **Propósito:** [Conexión con backend]
-* **UI Relacionada:** [Enlace relativo a `screen_*.md`]
-
-## 2. Data Models (Supabase)
-* **Tablas:** [Esquema SQL]
-* **RLS Policies:** [Seguridad]
-
-## 3. Algoritmos y Flujos
-* **Edge Functions:** [Lógica de servidor]
-* **AI Integration:** [Prompts y Modelos]
-```
-
-## 5. Reglas de Vinculación
-
-*   Usar rutas relativas para los enlaces.
-*   Desde una feature hacia styleguide: `../../styleguide.md`.
-*   Desde una feature hacia otra feature: `../[otro_modulo]/screen_*.md`.
+Referirse a `ai/context/app/styleguide.md` y los ejemplos existentes.

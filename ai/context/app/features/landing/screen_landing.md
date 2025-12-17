@@ -1,48 +1,34 @@
 # Landing Page - UI Specification (V0 Maquette)
 
-## 1. Propósito (User & UI Perspective)
-*   **User Goal:** Entender qué es Rabbit Trainer, su valor diferencial y registrarse para empezar.
-*   **Business Goal:** Conversión de visitantes a usuarios registrados.
+## 1. Propósito
+*   **User Goal:** Entender qué es Rabbit Trainer, ver su valor (entrenamiento AI, corrección de visión), y registrarse.
+*   **Business Goal:** Convertir visitantes en usuarios registrados (CTA "Empezar Ahora").
 
 ## 2. Visual Elements & Layout
-*(Referencia a `../../styleguide.md`)*
 
-### Layout (Vertical Scroll)
+### 2.1. Hero Section
+*   **Layout:** Full screen height (`h-screen`).
+*   **Visual:** Fondo oscuro con gradiente sutil naranja.
+*   **Copy:**
+    *   H1: "Tu Entrenador Personal de IA. 24/7."
+    *   Sub: "Rutinas adaptativas, corrección de técnica por visión y nutrición inteligente."
+*   **CTA:** Botón Grande "Entrenar con Rabbit" (Primary).
 
-1.  **Hero Section (Above the fold):**
-    *   **Headline:** "Tu Entrenador Personal de Élite. 24/7. Potenciado por IA."
-    *   **Subheadline:** "Entrenamiento adaptativo, corrección de técnica por visión y nutrición en tiempo real. Sin formularios aburridos."
-    *   **CTA Principal:** Botón "Comenzar Gratis" (Naranja/Primary).
-    *   **Visual:** Mockup del chat de la app mostrando una corrección de técnica o un gráfico de progreso.
+### 2.2. Features Grid (Bento Grid style)
+*   **Card 1 (Core):** "Chat Natural" - Icono de Chat.
+*   **Card 2 (Vision):** "Corrección de Técnica" - Icono de Ojo/Cámara.
+*   **Card 3 (Smart):** "Rutinas que se adaptan" - Icono de Gráfico.
 
-2.  **Value Proposition (Features):**
-    *   **Grid de 3 Tarjetas:**
-        *   **Icono Cerebro:** "Hiper-Personalizado. Recuerda tus lesiones y metas."
-        *   **Icono Ojo/Cámara:** "Corrección de Técnica. Sube un video y recibe feedback experto."
-        *   **Icono Voz:** "Habla, no escribas. Registro de sets por voz mientras entrenas."
+### 2.3. Pricing Section
+*   **Plan Free:** "Básico" - Rutinas generadas, Chat limitado.
+*   **Plan Pro:** "Atleta" - Visión ilimitada, Voz, Historial completo.
 
-3.  **How it Works (Paso a paso):**
-    *   1. Chat inicial para definir objetivos.
-    *   2. Recibe tu plan diario.
-    *   3. Entrena con feedback en vivo.
+### 2.4. Footer
+*   Links legales, Contacto.
 
-4.  **Pricing Section:**
-    *   **Plan Free:** Acceso a chat básico y registro.
-    *   **Plan Pro (Rabbit Elite):** Vision analysis ilimitado, rutinas avanzadas, memoria a largo plazo.
-    *   **CTA Secundario:** "Ver Planes".
+## 3. Interacción
+*   **Click CTA:** Navega a `/onboarding`.
+*   **Scroll:** Animaciones de entrada (fade-in) para las cards.
 
-5.  **Footer:** Enlaces legales, Redes sociales.
-
-## 3. User Interactions & Navigation
-*   **CTA "Comenzar Gratis":** Navega a `/auth/register`.
-*   **Link "Ya tengo cuenta":** Navega a `/auth/login`.
-
-## 4. Screen States
-*   **Responsive:** Adaptable a Móvil (Stack vertical) y Desktop (Grid horizontal).
-
-## 6.5 Interacción con Lógica (Contratos V0)
-*   No requiere carga de datos complejos iniciales, es contenido estático.
-*   Acciones de navegación simples.
-
-## 9. Key Specifications & Relations
-*   **Lógica Relacionada:** [Enlace a `logic_landing.md`](logic_landing.md)
+## 4. Contrato de Datos (Mocks)
+No requiere datos dinámicos complejos para V0, es contenido estático (`const LANDING_DATA`).
